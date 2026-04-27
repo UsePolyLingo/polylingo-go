@@ -1,0 +1,24 @@
+# Pushing a semver tag makes the module available on pkg.go.dev (within a few minutes).
+name: Release (tag)
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+
+      - name: Test
+        run: go test ./... -race -count=1
+
+      - name: Module path (pkg.go.dev indexing)
+        run: go list -m -versions
